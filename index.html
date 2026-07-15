@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibez Of Italy — Premium Italian Restaurant</title>
+  <meta name="description" content="Vibez of Italy — authentic Italian cuisine: Cheesy pizzas, pastas, classic desserts and curated beverages." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root{
+      --bg:#faf7f2;
+      --text:#1f2328;
+      --muted:#6b7280;
+      --primary:#b8442e;
+      --primary-2:#134e4a;
+      --accent:#f0ead6;
+      --card:#ffffff;
+      --gold:#d4a373;
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --radius:18px;
+      --radius-lg:26px;
+      scroll-behavior:smooth;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;}
+    a{color:inherit;text-decoration:none}
+
+    /* Navigation */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.7);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(0,0,0,.06);transition: all 0.3s ease;}
+    .nav.scrolled{background:rgba(250,247,242,.95);box-shadow:0 5px 20px rgba(0,0,0,.1);}
+    .nav .wrap{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem}
+    .brand{display:flex;align-items:center;gap:.8rem}
+    .brand .logo{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#d86a4e);display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:var(--shadow)}
+    .brand h1{font-family:"Playfair Display",serif;font-size:1.3rem;letter-spacing:.04em;margin:0}
+    .links{display:flex;gap:1.2rem;align-items:center}
+    .links a{padding:.5rem .8rem;border-radius:999px;color:var(--text);transition: all 0.3s ease;}
+    .links a:hover{background:var(--accent);transform: translateY(-2px);}
+    .cta{background:var(--primary);color:#fff;padding:.6rem 1rem;border-radius:999px;box-shadow:var(--shadow);transition: all 0.3s ease;}
+    .cta:hover{background:#a43a25;transform: translateY(-2px);}
+    .menu-btn{display:none;background:transparent;border:none;font-size:1.6rem;cursor:pointer;}
+
+    /* Cart Button */
+    .cart-btn {
+      position: relative;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 1rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    .cart-btn:hover { background: #a43a25; transform: translateY(-3px); }
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--primary-2);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* Language Selector */
+    .language-selector{position:relative;margin-left:1rem;}
+    .language-btn{background:transparent;border:none;cursor:pointer;display:flex;align-items:center;gap:0.5rem;color:var(--text);font-weight:500;}
+    .language-dropdown{position:absolute;top:100%;right:0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:0.5rem;display:none;min-width:150px;z-index:100;}
+    .language-dropdown.show{display:block;animation: fadeIn 0.3s ease;}
+    .language-option{display:flex;align-items:center;gap:0.5rem;padding:0.5rem;border-radius:8px;cursor:pointer;transition:background 0.3s ease;}
+    .language-option:hover{background:var(--accent);}
+    @keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+    /* Hero Section */
+    .hero{position:relative;min-height:90vh;display:grid;place-items:center;overflow: hidden;}
+    .hero .bg{
+      position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1652952561151-97e82f26c336?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+      animation: zoomEffect 20s ease infinite;
+    }
+    @keyframes zoomEffect {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25), 80%)}
+    .hero .content{position:relative;z-index:1;text-align:center;padding:0 1rem;max-width:900px;opacity:0;transform: translateY(20px);animation: fadeInUp 1s ease forwards 0.5s;}
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag{display:inline-block;background:rgba(255,255,255,.9);padding:.35rem .75rem;border-radius:999px;font-size:.9rem;letter-spacing:.06em;color:var(--primary-2);box-shadow:var(--shadow);animation: pulse 2s infinite;}
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .title{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.35);margin:.8rem 0}
+    .subtitle{color:#ffffff;opacity:.95;font-size:1.1rem}
+    .hero-actions{margin-top:1.2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:14px;border:1px solid rgba(255,255,255,.6);color:#fff;transition:.3s;position:relative;overflow:hidden;}
+    .btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);transition:0.5s;}
+    .btn:hover::before{left:100%;}
+    .btn.primary{background:var(--primary);border-color:transparent}
+    .btn.primary:hover{background:#a43a25;transform: translateY(-3px);}
+    .btn.secondary{background:rgba(255,255,255,.12)}
+    .btn.secondary:hover{background:rgba(255,255,255,.25);transform: translateY(-3px);}
+
+    /* Sections */
+    section{max-width:1200px;margin:0 auto;padding:4rem 1rem}
+    .section-title{font-family:"Playfair Display",serif;font-size:2rem;margin:0 0 .75rem;color:var(--primary-2);position:relative;display:inline-block;}
+    .section-title::after{content:'';position:absolute;bottom:-10px;left:0;width:50px;height:3px;background:var(--primary);}
+    .section-sub{color:var(--muted);margin-bottom:2rem}
+
+    /* About Section */
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .about img{width:100%;border-radius:var(--radius-lg);box-shadow:var(--shadow);transition: transform 0.5s ease;}
+    .about img:hover{transform: scale(1.02);}
+    .about .card{background:var(--card);padding:2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);position:relative;}
+    .about .card::before{content:'';position:absolute;top:10px;left:10px;right:-10px;bottom:-10px;background:var(--accent);border-radius:var(--radius-lg);z-index:-1;opacity:0.5;}
+
+    /* Menu Section */
+    .menu-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2rem}
+    .menu-col{grid-column:span 4;background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(0,0,0,.04);transition: transform 0.3s ease, box-shadow 0.3s ease;}
+    .menu-col:hover{transform: translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,.15);}
+    .menu-cover{height:160px;background:#ddd;background-size:cover;background-position:center;position:relative;}
+    .menu-cover::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:50%;background:linear-gradient(to top, rgba(0,0,0,0.7), transparent);}
+    .menu-body{padding:1.2rem 1rem 1.5rem}
+    .menu-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+    .menu-heading h3{font-family:"Playfair Display",serif;margin:0;font-size:1.35rem;color:var(--primary)}
+    .dish{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;padding:.6rem .4rem;border-bottom:1px dashed rgba(0,0,0,.08);transition: background 0.3s ease;}
+    .dish:hover{background:rgba(184,68,46,0.05);}
+    .dish:last-child{border-bottom:0}
+    .dish .thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 52px;box-shadow:var(--shadow);transition: transform 0.3s ease;}
+    .dish:hover .thumb{transform: scale(1.1);}
+    .dish .info{flex:1;min-width:0}
+    .dish .name{font-weight:600}
+    .dish .desc{font-size:.92rem;color:var(--muted)}
+    .price{white-space:nowrap;font-weight:600;color:var(--primary);}
+    
+    /* Quantity Controls */
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .qty-btn:hover { background: #a43a25; transform: scale(1.1); }
+    .qty-display {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .add-to-cart {
+      margin-left: auto;
+      padding: 0.4rem 0.8rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .add-to-cart:hover { background: #a43a25; transform: translateY(-2px); }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: var(--card);
+      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h3 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      color: var(--primary);
+    }
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .cart-item-details { flex: 1; }
+    .cart-item-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cart-item-total {
+      margin-left: auto;
+      font-weight: 700;
+    }
+    .remove-item {
+      background: none;
+      border: none;
+      color: #dc2626;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    .cart-totals { margin-bottom: 1rem; }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .cart-grand-total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-top: 1px dashed rgba(0,0,0,0.2);
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+    .checkout-btn:hover { background: #a43a25; transform: translateY(-3px); }
+    .empty-cart {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+    .empty-cart i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Payment Modal */
+    .payment-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+    }
+    .payment-modal.open { display: flex; }
+    .payment-content {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .payment-header {
+      background: var(--primary);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .payment-body { padding: 1.5rem; }
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .payment-option:hover {
+      border-color: var(--primary);
+      background: rgba(184,68,46,0.05);
+    }
+    .payment-option.selected {
+      border-color: var(--primary);
+      background: rgba(184,68,46,0.1);
+    }
+    .payment-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--accent);
+      font-size: 1.5rem;
+    }
+    .payment-details {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--accent);
+      border-radius: 12px;
+    }
+    .payment-details.active {
+      display: block;
+    }
+    .payment-input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .payment-footer {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      gap: 1rem;
+    }
+    .payment-btn {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .payment-pay { background: var(--primary); color: white; }
+    .payment-close { background: white; color: var(--text); border: 1px solid var(--muted); }
+
+    /* Bill Modal */
+    .bill-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+    }
+    .bill-modal.open { display: flex; }
+    .bill-content {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .bill-header {
+      background: var(--primary);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .bill-body { padding: 1.5rem; }
+    .bill-restaurant {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .bill-items { margin-bottom: 1.5rem; }
+    .bill-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+    .bill-totals {
+      border-top: 1px solid rgba(0,0,0,0.2);
+      padding-top: 1rem;
+    }
+    .bill-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+    .bill-grand-total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-top: 1px dashed rgba(0,0,0,0.2);
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .bill-footer {
+      padding: 1.5rem;
+      background: var(--accent);
+      text-align: center;
+    }
+    .bill-actions { display: flex; gap: 1rem; }
+    .bill-btn {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .bill-print { background: var(--primary); color: white; }
+    .bill-close { background: white; color: var(--text); border: 1px solid var(--muted); }
+
+    /* Gallery Section */
+    .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);transition: all 0.5s ease;cursor:pointer;}
+    .gallery img:hover{transform: scale(1.03);box-shadow:0 12px 20px rgba(0,0,0,.2);}
+    .g1{grid-column:span 7}
+    .g2{grid-column:span 5}
+    .g3{grid-column:span 4}
+    .g4{grid-column:span 4}
+    .g5{grid-column:span 4}
+
+    /* Modal for Gallery */
+    .modal{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.9);overflow:auto;}
+    .modal-content{margin:auto;display:block;width:80%;max-width:700px;animation:zoom 0.6s;}
+    @keyframes zoom{from{transform:scale(0)} to{transform:scale(1)}}
+    .close{position:absolute;top:15px;right:35px;color:#f1f1f1;font-size:40px;font-weight:bold;transition:0.3s;cursor:pointer;}
+    .close:hover,.close:focus{color:#bbb;text-decoration:none;}
+
+    /* Reservation Section */
+    .reserve {
+      background:linear-gradient(120deg,rgba(214,195,163,.25),rgba(255,255,255,.7)),
+      url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+      center/cover no-repeat;
+      border-top:1px solid rgba(255, 255, 255, 0.06);
+    }
+    .reserve .wrap{
+      max-width:1100px;
+      margin:auto;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:2rem;
+      align-items:start;
+      padding:4rem 1rem;
+    }
+    .reserve .card{
+      background:rgba(255, 255, 255, 0.95);
+      backdrop-filter:blur(6px);
+      padding:2rem;
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    label{font-size:.9rem;color:var(--muted);margin-bottom:0.5rem;display:block;}
+    input,select,textarea{
+      width:100%;
+      padding:.9rem;
+      border:1px solid rgba(0,0,0,.12);
+      border-radius:12px;
+      background:#fff;
+      transition:border .2s, box-shadow .2s;
+      font-family:inherit;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(184,68,46,.2);
+    }
+    .submit{
+      margin-top:.6rem;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      padding:.9rem 1.2rem;
+      border-radius:12px;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      transition:.3s;
+      font-weight:600;
+      width:100%;
+    }
+    .submit:hover{background:#a43a25;transform: translateY(-2px);}
+
+    /* Testimonials Section */
+    .testimonials{background:var(--accent);padding:4rem 1rem;}
+    .testimonial-container{max-width:1000px;margin:0 auto;position:relative;}
+    .testimonial-slides{display:flex;overflow-x:hidden;scroll-behavior:smooth;border-radius:var(--radius-lg);}
+    .testimonial{min-width:100%;background:var(--card);padding:2rem;border-radius:var(--radius-lg);box-shadow:var(--shadow);}
+    .testimonial-content{font-style:italic;margin-bottom:1rem;position:relative;}
+    .testimonial-content::before{content:'""';font-size:3rem;color:var(--primary);opacity:0.2;position:absolute;top:-1rem;left:-1rem;}
+    .testimonial-author{display:flex;align-items:center;gap:1rem;}
+    .testimonial-avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;}
+    .testimonial-info h4{margin:0;color:var(--primary);}
+    .testimonial-info p{margin:0;color:var(--muted);font-size:0.9rem;}
+    .testimonial-nav{display:flex;justify-content:center;gap:1rem;margin-top:2rem;}
+    .testimonial-dot{width:12px;height:12px;border-radius:50%;background:var(--card);cursor:pointer;transition:all 0.3s ease;}
+    .testimonial-dot.active{background:var(--primary);transform:scale(1.2);}
+
+    /* Global Locations Section */
+    .locations{padding:4rem 1rem;background:var(--card);}
+    .locations-container{max-width:1000px;margin:0 auto;}
+    .location-tabs{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}
+    .location-tab{padding:0.8rem 1.5rem;background:var(--accent);border-radius:999px;cursor:pointer;transition:all 0.3s ease;}
+    .location-tab.active{background:var(--primary);color:white;}
+    .location-content{display:none;}
+    .location-content.active{display:block;animation:fadeIn 0.5s ease;}
+    .location-info{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+    .location-map{width:100%;height:300px;background:#eee;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;}
+
+    /* Footer */
+    footer{background:#a43a25;color:#e5e7eb}
+    .foot{max-width:1200px;margin:auto;padding:2.4rem 1rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+    .foot h4{margin:.2rem 0 1rem;font-family:"Playfair Display",serif;color:#fff}
+    .foot a{color:#cbd5e1;transition:color 0.3s ease;}
+    .foot a:hover{color:#fff;}
+    .social-links{display:flex;gap:1rem;margin-top:1rem;}
+    .social-links a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);transition:all 0.3s ease;}
+    .social-links a:hover{background:rgba(255,255,255,0.2);transform:translateY(-3px);}
+    .copy{border-top:1px solid rgba(255,255,255,.08);text-align:center;padding:1rem;color:#ffffff}
+
+    /* Back to Top Button */
+    .back-to-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transition:all 0.3s ease;z-index:99;}
+    .back-to-top.visible{opacity:1;visibility:visible;}
+    .back-to-top:hover{background:#a43a25;transform:translateY(-3px);}
+
+    /* Notification Toast */
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--primary);color:white;padding:1rem 2rem;border-radius:999px;box-shadow:var(--shadow);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s ease;}
+    .toast.visible{opacity:1;visibility:visible;}
+
+    /* Search Bar */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .search-bar {
+      display: flex;
+      max-width: 500px;
+      width: 100%;
+    }
+    .search-input {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 12px 0 0 12px;
+      font-family: inherit;
+    }
+    .search-btn {
+      padding: 0.8rem 1.2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 0 12px 12px 0;
+      cursor: pointer;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .admin-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .admin-modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .admin-close {
+      float: right;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .reservation-queue {
+      margin-top: 1rem;
+    }
+    .queue-item {
+      padding: 0.8rem;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .priority-high {
+      background: #ffebee;
+      border-left: 4px solid #f44336;
+    }
+    .priority-medium {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+    }
+    .priority-low {
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1000px){
+      .about{grid-template-columns:1fr}
+      .reserve .wrap{grid-template-columns:1fr}
+      .location-info{grid-template-columns:1fr;}
+      .cart-sidebar { width: 320px; }
+    }
+    @media (max-width: 860px){
+      .menu-col{grid-column:span 6}
+      .g1{grid-column:span 12}
+      .g2{grid-column:span 12}
+      .foot{grid-template-columns:1fr 1fr;}
+    }
+    @media (max-width: 640px){
+      .links{display:none}
+      .menu-btn{display:block}
+      .menu.open{display:flex;position:absolute;right:1rem;top:60px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:.6rem;flex-direction:column;gap:.2rem;z-index:40;animation: slideDown 0.3s ease;}
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .menu.open a{padding:.6rem .8rem;border-radius:10px}
+      .menu.open a:hover{background:var(--accent)}
+      .menu-grid{display:grid}
+      .menu-col{grid-column:span 12}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .g3,.g4,.g5{grid-column:span 1}
+      .foot{grid-template-columns:1fr;}
+      .form-grid{grid-template-columns:1fr;}
+      .cart-sidebar { width: 100%; right: -100%; }
+      .payment-content, .bill-content { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-label="Vibez of Italy logo">VI</div>
+        <h1>Vibez of Italy</h1>
+      </div>
+      <div style="display:flex;align-items:center;">
+        <div class="links menu" id="menuLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#locations">Global Locations</a>
+          <a href="#reserve" class="cta">Reserve</a>
+        </div>
+        <div class="language-selector">
+          <button class="language-btn" id="languageBtn">
+            <i class="fas fa-globe"></i> EN
+          </button>
+          <div class="language-dropdown" id="languageDropdown">
+            <div class="language-option" data-lang="en">
+              <span>English</span>
+            </div>
+            <div class="language-option" data-lang="it">
+              <span>Italiano</span>
+            </div>
+            <div class="language-option" data-lang="es">
+              <span>Español</span>
+            </div>
+            <div class="language-option" data-lang="fr">
+              <span>Français</span>
+            </div>
+            <div class="language-option" data-lang="de">
+              <span>Deutsch</span>
+            </div>
+          </div>
+        </div>
+        <button class="cart-btn" id="cartButton">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" aria-label="Open Menu" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="content">
+      <span class="tag">Since 2025 · Authentic Italian Restro</span>
+      <h2 class="title">Vibez of Italy</h2>
+      <p class="subtitle">Wood Fired Pizzas & Hand Rolled Pastas. Crafted With Special Herbs, Seasonings And Some Magic. </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#menu">Explore Menu</a>
+        <a class="btn secondary" href="#reserve">Book a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <div class="card">
+        <h3 class="section-title">Our Story</h3>
+        <p class="section-sub">An Indian love letter to Italy's trattorie — simple, soulful and shared.</p>
+        <p>Founded in 2025, Vibez of Italy brings the warmth of a family cucina to your neighbourhood. Our dough ferments for 48 hours, sauces simmer low and slow, and herbs are plucked fresh each morning. From Naples‑style pizzas to Roman classics, we honour Italian techniques while celebrating local produce.</p>
+        <p>Pair your meal with our curated Italian sodas, mocktails and a petite wine list. Save room for dolci — our tiramisù is a whispered city secret.</p>
+        <p><strong>Owner:</strong> Farhan Saiyed</p>
+        <p><strong>Head Chef:</strong> Marco Bianchi (Trained in Naples, Italy)</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjN8fHJlc3RhdXJhbnR8ZW58MHx8MHx8fDA%3D" alt="Family style Italian pasta table" loading="lazy"/>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <h3 class="section-title">Menu</h3>
+    <p class="section-sub">~ Pizza • Burger • Pasta • Lasagna • Desserts • Beverages ~</p>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search for dishes..." />
+        <button class="search-btn" onclick="searchMenu()">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Menu Filter Buttons -->
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+      <button class="btn primary filter-btn" data-filter="all">All Items</button>
+      <button class="btn secondary filter-btn" data-filter="pizza">Pizza</button>
+      <button class="btn secondary filter-btn" data-filter="burger">Burgers</button>
+      <button class="btn secondary filter-btn" data-filter="pasta">Pasta</button>
+      <button class="btn secondary filter-btn" data-filter="lasagna">Lasagna</button>
+      <button class="btn secondary filter-btn" data-filter="dessert">Desserts</button>
+      <button class="btn secondary filter-btn" data-filter="beverage">Beverages</button>
+      <button class="btn secondary" onclick="sortMenu('name')">Sort by Name</button>
+      <button class="btn secondary" onclick="sortMenu('price')">Sort by Price</button>
+    </div>
+    
+    <div class="menu-grid" id="menuGrid">
+      <!-- PIZZA -->
+      <article class="menu-col" data-category="pizza">
+        <div class="menu-cover" style="background-image:url('https://plus.unsplash.com/premium_photo-1679924471066-dd984e92f395?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8cGl6emF8ZW58MHx8MHx8fDA%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Pizza</h3><span>Large 12 inches</span></div>
+          <div class="dish" data-id="1" data-name="Margherita Pizza" data-price="399" data-img="https://images.unsplash.com/photo-1747654168933-a0a0c9d78d68?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1vemVyZWxsYSUyMHBpenphfGVufDB8fDB8fHww">
+            <img class="thumb" src="https://images.unsplash.com/photo-1747654168933-a0a0c9d78d68?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1vemVyZWxsYSUyMHBpenphfGVufDB8fDB8fHww" alt="Margherita Pizza"/>
+            <div class="info">
+              <div class="name">Margherita Pizza</div>
+              <div class="desc"> mozzarella cheese, basil, Herbs</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹399</div>
+          </div>
+          <div class="dish" data-id="2" data-name="Peperonni Pizza" data-price="599" data-img="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Peperonni Pizza">
+            <img class="thumb" src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Peperonni Pizza"/>
+            <div class="info">
+              <div class="name">Peperonni Pizza</div>
+              <div class="desc">Buffalo mozzarella, Peperonni, Basil, Thick crust</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹599</div>
+          </div>
+          <div class="dish" data-id="3" data-name="Mushroom Pizza" data-price="499" data-img="https://images.unsplash.com/photo-1555072956-7758afb20e8f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBpenphfGVufDB8fDB8fHww">
+            <img class="thumb" src="https://images.unsplash.com/photo-1555072956-7758afb20e8f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBpenphfGVufDB8fDB8fHww" alt="Mushroom Pizza"/>
+            <div class="info">
+              <div class="name">Mushroom Pizza</div>
+              <div class="desc">mozzarella Cheese, Tomatoes, Olives, Mushrooms</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹499</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Burgers -->
+      <article class="menu-col" data-category="burger">
+        <div class="menu-cover" style="background-image:url('https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Burgers</h3><span>Mac's</span></div>
+          <div class="dish" data-id="4" data-name="Mc Aloo Tikki" data-price="299" data-img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=999&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=999&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Mc Aloo Tikki"/>
+            <div class="info">
+              <div class="name">Mc Aloo Tikki</div>
+              <div class="desc">Baked Buns, Aloo Tikki, Fresh Tomatoes, lettuce, Melted Cheese</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹299</div>
+          </div>
+          <div class="dish" data-id="5" data-name="Maharaja MAC" data-price="499" data-img="https://images.unsplash.com/photo-1542574271-7f3b92e6c821?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGJ1cmdlcnxlbnwwfHwwfHx8MA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1542574271-7f3b92e6c821?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjZ8fGJ1cmdlcnxlbnwwfHwwfHx8MA%3D%3D" alt="Maharaja MAC"/>
+            <div class="info">
+              <div class="name">Maharaja MAC</div>
+              <div class="desc">Baked Buns with Seasame, lettuce, 3 Patties, Extra cheese loaded</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹499</div>
+          </div>
+          <div class="dish" data-id="6" data-name="MC Egg Burger" data-price="199" data-img="https://images.unsplash.com/photo-1601894087104-0c18bc34dbd6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjZ8fGJ1cmdlcnxlbnwwfHwwfHx8MA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1601894087104-0c18bc34dbd6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjZ8fGJ1cmdlcnxlbnwwfHwwfHx8MA%3D%3D" alt="MC Egg Burger"/>
+            <div class="info">
+              <div class="name">MC Egg Burger</div>
+              <div class="desc">Baked Buns, Eggs, olives, onions, lettuce, Cheese</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹199</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pastas -->
+      <article class="menu-col" data-category="pasta">
+        <div class="menu-cover" style="background-image:url('https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Pasta</h3><span>Hand Rolled</span></div>
+          <div class="dish" data-id="7" data-name="Penne Pasta" data-price="399" data-img="https://images.unsplash.com/photo-1673971372358-769a28fa4c81?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDZ8fHxlbnwwfHx8fHw%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1673971372358-769a28fa4c81?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDZ8fHxlbnwwfHx8fHw%3D" alt="Penne Pasta"/>
+            <div class="info">
+              <div class="name">Penne Pasta</div>
+              <div class="desc">Red sauce, chilli flakes, Herbs, Cheese, Basil </div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹399</div>
+          </div>
+          <div class="dish" data-id="8" data-name="Spaghetti" data-price="249" data-img="https://images.unsplash.com/photo-1597131628347-c769fc631754?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1597131628347-c769fc631754?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Spaghetti"/>
+            <div class="info">
+              <div class="name">Spaghetti</div>
+              <div class="desc">Fried Spaghetti Noodles, basil, Spices, Herbs, olives</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹249</div>
+          </div>
+          <div class="dish" data-id="9" data-name="Alfredo white Sauce Pasta" data-price="399" data-img="https://images.unsplash.com/photo-1702827762413-5e65a63cf700?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzF8fHBhc3Rhc3xlbnwwfHwwfHx8MA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1702827762413-5e65a63cf700?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzF8fHBhc3Rhc3xlbnwwfHwwfHx8MA%3D%3D" alt="Alfredo White sauce Pasta"/>
+            <div class="info">
+              <div class="name">Alfredo white Sauce Pasta</div>
+              <div class="desc">Parmesan cream, Penne pasta, Black Pepper, Basil</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹399</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Secondi -->
+      <article class="menu-col" data-category="lasagna">
+        <div class="menu-cover" style="background-image:url('https://images.unsplash.com/photo-1619895092538-128341789043?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Lasagna</h3><span>Mains</span></div>
+          <div class="dish" data-id="10" data-name="Italian Lasagna" data-price="349" data-img="https://images.unsplash.com/photo-1619895092538-128341789043?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1619895092538-128341789043?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cheesy Lasagna"/>
+            <div class="info">
+              <div class="name">Italian Lasagna</div>
+              <div class="desc">mozzarella Cheese, tomato, Herbs, Basil</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹349</div>
+          </div>
+          <div class="dish" data-id="11" data-name="Chicken Lasagna" data-price="649" data-img="https://images.unsplash.com/photo-1625555898028-3ddc4d85c9dc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1625555898028-3ddc4d85c9dc?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Chicken Lasagna"/>
+            <div class="info">
+              <div class="name">Chicken Lasagna</div>
+              <div class="desc">Chicken, mozzarella, Herbs & SPices</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹649</div>
+          </div>
+          <div class="dish" data-id="12" data-name="Alfredo Lasagna" data-price="549" data-img="https://images.unsplash.com/photo-1695457207327-12e6ff7b976b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1695457207327-12e6ff7b976b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Alfredo Lasagna"/>
+            <div class="info">
+              <div class="name">Alfredo Lasagna</div>
+              <div class="desc">Cream cheese, Basil pesto, Olives, Capsicum, jalapenos</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹549</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Desserts -->
+      <article class="menu-col" data-category="dessert">
+        <div class="menu-cover" style="background-image:url('https://images.unsplash.com/photo-1579372786545-d24232daf58c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Desserts</h3><span>Sweets</span></div>
+          <div class="dish" data-id="13" data-name="Tiramisù" data-price="349" data-img="https://images.unsplash.com/photo-1639744211487-b27e3551b07c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1639744211487-b27e3551b07c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tiramisù"/>
+            <div class="info">
+              <div class="name">Tiramisù</div>
+              <div class="desc">Mascarpone, espresso, cocoa</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹349</div>
+          </div>
+          <div class="dish" data-id="14" data-name="Panna Cotta" data-price="299" data-img="https://images.unsplash.com/photo-1542116021-0ff087fb0a41?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1542116021-0ff087fb0a41?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Panna cotta"/>
+            <div class="info">
+              <div class="name">Panna Cotta</div>
+              <div class="desc">Vanilla cream, Fresh Strawberries</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹299</div>
+          </div>
+          <div class="dish" data-id="15" data-name="Gelato Trio" data-price="199" data-img="https://images.unsplash.com/photo-1715194803865-54f4358f87ef?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1715194803865-54f4358f87ef?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gelato Trio"/>
+            <div class="info">
+              <div class="name">Gelato Trio</div>
+              <div class="desc">Seasonal flavours</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹199</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Beverages -->
+      <article class="menu-col" data-category="beverage">
+        <div class="menu-cover" style="background-image:url('https://images.unsplash.com/photo-1523905179092-38c52d029c9b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+        <div class="menu-body">
+          <div class="menu-heading"><h3>Beverages</h3><span>Drinks</span></div>
+          <div class="dish" data-id="16" data-name="Lemonade" data-price="149" data-img="https://images.unsplash.com/photo-1676159434854-2f7f860a18cd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1676159434854-2f7f860a18cd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="lemonade"/>
+            <div class="info">
+              <div class="name">Lemonade</div>
+              <div class="desc">Fresh lemon soda</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹149</div>
+          </div>
+          <div class="dish" data-id="17" data-name="Mint Mojito" data-price="149" data-img="https://images.unsplash.com/photo-1541745038731-f1c2b5a1a49e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1541745038731-f1c2b5a1a49e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Mint Mojito"/>
+            <div class="info">
+              <div class="name">Mint Mojito</div>
+              <div class="desc">Mojito</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹149</div>
+          </div>
+          <div class="dish" data-id="18" data-name="Coco Cola" data-price="99" data-img="https://images.unsplash.com/photo-1621687564000-2495018ee08b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <img class="thumb" src="https://images.unsplash.com/photo-1621687564000-2495018ee08b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Coco Cola"/>
+            <div class="info">
+              <div class="name">Coco Cola </div>
+              <div class="desc">Diet Coke</div>
+              <div class="quantity-controls">
+                <button class="qty-btn minus">-</button>
+                <span class="qty-display">0</span>
+                <button class="qty-btn plus">+</button>
+                <button class="add-to-cart">Add</button>
+              </div>
+            </div>
+            <div class="price">₹99</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal:</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Tax (5%):</span>
+          <span id="cartTax">₹0</span>
+        </div>
+        <div class="cart-total-row cart-grand-total">
+          <span>Total:</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Payment</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-content">
+      <div class="payment-header">
+        <h2>Payment</h2>
+        <p>Choose your payment method</p>
+      </div>
+      <div class="payment-body">
+        <div class="payment-options">
+          <div class="payment-option" data-method="gpay">
+            <div class="payment-icon" style="background: #4285F4; color: white;">
+              <i class="fab fa-google-pay"></i>
+            </div>
+            <div>
+              <h4>Google Pay</h4>
+              <p>Pay securely with Google Pay</p>
+            </div>
+          </div>
+          <div class="payment-option" data-method="upi">
+            <div class="payment-icon" style="background: #34A853; color: white;">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div>
+              <h4>UPI</h4>
+              <p>Pay with any UPI app</p>
+            </div>
+          </div>
+          <div class="payment-option" data-method="card">
+            <div class="payment-icon" style="background: #EA4335; color: white;">
+              <i class="far fa-credit-card"></i>
+            </div>
+            <div>
+              <h4>Credit/Debit Card</h4>
+              <p>Pay with your card</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="payment-details" id="gpay-details">
+          <h4>Google Pay</h4>
+          <p>Click the button below to open Google Pay</p>
+          <button class="payment-btn payment-pay" onclick="openGPay()">
+            <i class="fab fa-google-pay"></i> Pay with Google Pay
+          </button>
+        </div>
+        
+        <div class="payment-details" id="upi-details">
+          <h4>UPI Payment</h4>
+          <p>Enter your UPI ID</p>
+          <input type="text" class="payment-input" placeholder="yourname@upi" id="upiId">
+          <button class="payment-btn payment-pay" onclick="processUPI()">Pay Now</button>
+        </div>
+        
+        <div class="payment-details" id="card-details">
+          <h4>Card Payment</h4>
+          <input type="text" class="payment-input" placeholder="Card Number" id="cardNumber">
+          <div style="display: flex; gap: 1rem;">
+            <input type="text" class="payment-input" placeholder="MM/YY" id="cardExpiry">
+            <input type="text" class="payment-input" placeholder="CVV" id="cardCvv">
+          </div>
+          <input type="text" class="payment-input" placeholder="Cardholder Name" id="cardName">
+          <button class="payment-btn payment-pay" onclick="processCard()">Pay Now</button>
+        </div>
+      </div>
+      <div class="payment-footer">
+        <button class="payment-btn payment-close" onclick="closePayment()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bill Modal -->
+  <div class="bill-modal" id="billModal">
+    <div class="bill-content">
+      <div class="bill-header">
+        <h2>Vibez of Italy</h2>
+        <p>Invoice #123456</p>
+      </div>
+      <div class="bill-body">
+        <div class="bill-restaurant">
+          <p>Vibez of Italy, Tandalja, Vadodara</p>
+          <p>+91 8849071163</p>
+          <p>Date: <span id="billDate"></span></p>
+        </div>
+        <div class="bill-items" id="billItems">
+          <!-- Bill items will be inserted here -->
+        </div>
+        <div class="bill-totals">
+          <div class="bill-total-row">
+            <span>Subtotal:</span>
+            <span id="billSubtotal">₹0</span>
+          </div>
+          <div class="bill-total-row">
+            <span>Tax (5%):</span>
+            <span id="billTax">₹0</span>
+          </div>
+          <div class="bill-total-row bill-grand-total">
+            <span>Total:</span>
+            <span id="billTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+      <div class="bill-footer">
+        <p>Thank you for dining with us!</p>
+        <div class="bill-actions">
+          <button class="bill-btn bill-print" onclick="window.print()">Print Bill</button>
+          <button class="bill-btn bill-close" onclick="closeBill()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Kitchen gallery -->
+  <section id="gallery">
+    <h3 class="section-title">From Our Kitchen</h3>
+    <p class="section-sub">Snapshots of the craft:- Dough, Flame, Finish.</p>
+    <div class="gallery">
+      <img class="g1" src="https://images.unsplash.com/photo-1694444398997-f8de6de50223?w=600&auto:format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODZ8fHBpenphJTIwZG91Z2h8ZW58MHx8MHx8fDA%3D" alt="Inside our Kitchen" loading="lazy" onclick="openModal(this)"/>
+      <img class="g2" src="https://images.unsplash.com/photo-1659329844474-42a8d76c7c1f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="chef" loading="lazy" onclick="openModal(this)"/>
+      <img class="g3" src="https://images.unsplash.com/photo-1564936281440-2c36f57db305?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHdhaXRlciUyMHNlcnZpbmclMjBwaXp6YXxlbnwwfHwwfHx8MA%3D%3D" alt="Dough" loading="lazy" onclick="openModal(this)"/>
+      <img class="g4" src="https://images.unsplash.com/photo-1561350111-7daa4f284bc6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBpenphJTIwZmxhbWVzfGVufDB8fDB8fHww" alt="Oven Flames" loading="lazy" onclick="openModal(this)"/>
+      <img class="g5" src="https://images.unsplash.com/photo-1511421616335-5a9846f1afcb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHdhaXRlcnxlbnwwfHwwfHx8MA%3D%3D" alt="Waiter Serving food " loading="lazy" onclick="openModal(this)"/>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <h3 class="section-title" style="text-align: center;">What Our Customers Say</h3>
+    <p class="section-sub" style="text-align: center;">Hear from our delighted patrons</p>
+    
+    <div class="testimonial-container">
+      <div class="testimonial-slides" id="testimonialSlides">
+        <div class="testimonial">
+          <div class="testimonial-content">
+            The best Italian food I've had in Vadodara! The wood-fired pizzas are absolutely authentic, and the pasta is cooked to perfection. Highly recommend the Margherita pizza and Tiramisu.
+          </div>
+          <div class="testimonial-author">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw8UfxvpY3ZNV_TTYb0pFMpb05L45B2XnLKA&s" alt="Customer" class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h4>Elon Musk</h4>
+              <p>Businessman</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-content">
+            Amazing ambiance and even better food. The staff is very attentive and the owner Farhan makes sure every guest feels special. The Lasagna is to die for!
+          </div>
+          <div class="testimonial-author">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEYEI5nU2R_FOfpmEBKHJW7TXrT7PKTdmtAw&s" alt="Customer" class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h4>Narendra Modi</h4>
+              <p>Prime minister of India</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-content">
+            I've been to Vibez of Italy Restaurnt multiple times, and I can vouch for the authenticity of the food here. The ingredients are fresh, and the flavors are spot on. A true taste of Italy in Vadodara!
+          </div>
+          <div class="testimonial-author">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNgVMTx38G_Pm8xKPjjRvceVeZDk45oZvspg&s" alt="Customer" class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h4>Shahrukh Khan</h4>
+              <p>Celebrity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-nav" id="testimonialNav">
+        <span class="testimonial-dot active" data-index="0"></span>
+        <span class="testimonial-dot" data-index="1"></span>
+        <span class="testimonial-dot" data-index="2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Locations Section -->
+  <section id="locations" class="locations">
+    <h3 class="section-title" style="text-align: center;">Our Global Locations</h3>
+    <p class="section-sub" style="text-align: center;">Experience Vibez of Italy around the world</p>
+    
+    <div class="locations-container">
+      <div class="location-tabs">
+        <div class="location-tab active" data-location="vadodara">Vadodara, India</div>
+        <div class="location-tab" data-location="milan">Milan, Italy</div>
+        <div class="location-tab" data-location="dubai">Dubai, UAE</div>
+        <div class="location-tab" data-location="london">London, UK</div>
+        <div class="location-tab" data-location="nyc">New York, USA</div>
+      </div>
+      
+      <div class="location-content active" id="vadodara-content">
+        <div class="location-info">
+          <div>
+            <h4>Vadodara, India</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Vibez of Italy, Tandalja, Vadodara, Gujarat — 390012</p>
+            <p><i class="fas fa-phone"></i> +91 6353439403</p>
+            <p><i class="fas fa-clock"></i> Open: 12:00 PM - 11:00 PM</p>
+            <p><i class="fas fa-chef-hat"></i> Head Chef: Marco Bianchi</p>
+          </div>
+          <div class="location-map">
+            <p>Google Maps Integration - Vadodara</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="location-content" id="milan-content">
+        <div class="location-info">
+          <div>
+            <h4>Milan, Italy</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Via della Moscova, 28, 20121 Milano MI, Italy</p>
+            <p><i class="fas fa-phone"></i> +39 02 1234 5678</p>
+            <p><i class="fas fa-clock"></i> Open: 12:00 PM - 11:30 PM</p>
+            <p><i class="fas fa-chef-hat"></i> Head Chef: Giuseppe Rossi</p>
+          </div>
+          <div class="location-map">
+            <p>Google Maps Integration - Milan</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="location-content" id="dubai-content">
+        <div class="location-info">
+          <div>
+            <h4>Dubai, UAE</h4>
+            <p><i class="fas fa-map-marker-alt"></i> The Dubai Mall, Financial Center Rd, Dubai</p>
+            <p><i class="fas fa-phone"></i> +971 4 123 4567</p>
+            <p><i class="fas fa-clock"></i> Open: 1:00 PM - 12:00 AM</p>
+            <p><i class="fas fa-chef-hat"></i> Head Chef: Pradyuman raj </p>
+          </div>
+          <div class="location-map">
+            <p>Google Maps Integration - Dubai</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="location-content" id="london-content">
+        <div class="location-info">
+          <div>
+            <h4>London, UK</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 45 Dean St, London W1D 4QB, United Kingdom</p>
+            <p><i class="fas fa-phone"></i> +44 20 1234 5678</p>
+            <p><i class="fas fa-clock"></i> Open: 12:00 PM - 11:00 PM</p>
+            <p><i class="fas fa-chef-hat"></i> Head Chef: James Wilson</p>
+          </div>
+          <div class="location-map">
+            <p>Google Maps Integration - London</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="location-content" id="nyc-content">
+        <div class="location-info">
+          <div>
+            <h4>New York, USA</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 235 Mulberry St, New York, NY 10012, USA</p>
+            <p><i class="fas fa-phone"></i> +1 212-123-4567</p>
+            <p><i class="fas fa-clock"></i> Open: 12:00 PM - 11:00 PM</p>
+            <p><i class="fas fa-chef-hat"></i> Head Chef: Michael Johnson</p>
+          </div>
+          <div class="location-map">
+            <p>Google Maps Integration - New York</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="reserve" class="reserve" aria-label="Reservation">
+    <div class="wrap">
+      <div class="card">
+        <h3 class="section-title">Reserve a Table</h3>
+        <p class="section-sub">Open daily 12:00 PM | 11:00 PM</p>
+        <form id="reservationForm">
+          <div class="form-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div>
+              <label for="phone">Phone no.</label>
+              <input id="phone" type="tel" placeholder="+91-6353439403" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="your@email.com" required />
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input id="date" type="date" required />
+            </div>
+            <div>
+              <label for="time">Time</label>
+              <input id="time" type="time" required />
+            </div>
+            <div>
+              <label for="guests">Guests</label>
+              <select id="guests" required>
+                <option value="" disabled selected>Select guests</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            <div>
+              <label for="location">Location</label>
+              <select id="location" required>
+                <option value="vadodara">Vadodara, India</option>
+                <option value="milan">Milan, Italy</option>
+                <option value="dubai">Dubai, UAE</option>
+                <option value="london">London, UK</option>
+                <option value="nyc">New York, USA</option>
+              </select>
+            </div>
+            <div>
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="low">Regular</option>
+                <option value="medium">Special Occasion</option>
+                <option value="high">VIP</option>
+              </select>
+            </div>
+            <div style="grid-column: span 2;">
+              <label for="notes">Special Requests</label>
+              <textarea id="notes" placeholder="Allergies, special occasion, etc." rows="3"></textarea>
+            </div>
+          </div>
+          <button class="submit" type="submit">Book Now</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 class="section-title">Visit Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Magnum Plaza, Tandalja, Vadodara, Gujarat — 390012</p>
+        <p><i class="fas fa-phone"></i> Phone: +91 6353439403</p>
+        <p><i class="fas fa-envelope"></i> Email: Farhan.14.saiyed@gmail.com</p>
+        <p><i class="fas fa-envelope"></i> Email: jaimeetsoni2006@gmail.com</p>
+        
+        <h4 style="margin-top: 1.5rem;">Opening Hours</h4>
+        <p>Monday - Sunday: 12:00 PM - 11:00 PM</p>
+        <p>Last seating: 10:15 PM</p>
+        
+        <div style="margin-top:1.5rem;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);flex-grow:1;">
+          <div id="map" style="width:100%;height:250px;background:#eee;display:flex;align-items:center;justify-content:center;">
+            <p>Google Maps Integration</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot">
+      <div>
+        <h4>Rustico Italia</h4>
+        <p>Where simplicity meets soul. Seasonal Italian cooking, made daily.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/farhansaiyed_07/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Mon - Sun: 12:00 PM - 11:00 PM</p>
+        <p>Last seating: 10:15 PM</p>
+        <p>Takeaway available until 10:30 PM</p>
+      </div>
+      <div>
+        <h4>Global Locations</h4>
+        <p>Vadodara, India</p>
+        <p>Milan, Italy</p>
+        <p>Dubai, UAE</p>
+        <p>London, UK</p>
+        <p>New York, USA</p>
+      </div>
+    </div>
+    <div class="copy">
+      © 2025 Rustico Italia. Designed by  Farhan Saiyed, Jaimeet Soni . All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <!-- Admin Panel Button -->
+  <div class="admin-panel" id="adminPanel">
+    <i class="fas fa-user-shield"></i> Admin
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-modal-content">
+      <span class="admin-close" onclick="closeAdminModal()">&times;</span>
+      <h3>Reservation Queue Management</h3>
+      <div class="reservation-queue" id="reservationQueue">
+        <!-- Reservation queue items will be displayed here -->
+      </div>
+      <button class="submit" onclick="processNextReservation()">Process Next Reservation</button>
+    </div>
+  </div>
+
+  <script>
+    // Cart functionality
+    let cart = [];
+    const cartButton = document.getElementById('cartButton');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const closeCart = document.getElementById('closeCart');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartTax = document.getElementById('cartTax');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const paymentModal = document.getElementById('paymentModal');
+    const billModal = document.getElementById('billModal');
+    const billItems = document.getElementById('billItems');
+    const billSubtotal = document.getElementById('billSubtotal');
+    const billTax = document.getElementById('billTax');
+    const billTotal = document.getElementById('billTotal');
+    const billDate = document.getElementById('billDate');
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeQuantityControls();
+      updateCartDisplay();
+      
+      // Set current date on bill
+      const now = new Date();
+      billDate.textContent = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+      
+      // Payment option selection
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.addEventListener('click', function() {
+          // Remove selected class from all options
+          document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          
+          // Add selected class to clicked option
+          this.classList.add('selected');
+          
+          // Hide all payment details
+          document.querySelectorAll('.payment-details').forEach(detail => {
+            detail.classList.remove('active');
+          });
+          
+          // Show selected payment details
+          const method = this.getAttribute('data-method');
+          document.getElementById(`${method}-details`).classList.add('active');
+        });
+      });
+    });
+
+    // Toggle cart sidebar
+    cartButton.addEventListener('click', function() {
+      cartSidebar.classList.add('open');
+    });
+
+    closeCart.addEventListener('click', function() {
+      cartSidebar.classList.remove('open');
+    });
+
+    // Initialize quantity controls
+    function initializeQuantityControls() {
+      // Plus buttons
+      document.querySelectorAll('.qty-btn.plus').forEach(button => {
+        button.addEventListener('click', function() {
+          const dish = this.closest('.dish');
+          const qtyDisplay = dish.querySelector('.qty-display');
+          let quantity = parseInt(qtyDisplay.textContent);
+          quantity++;
+          qtyDisplay.textContent = quantity;
+        });
+      });
+
+      // Minus buttons
+      document.querySelectorAll('.qty-btn.minus').forEach(button => {
+        button.addEventListener('click', function() {
+          const dish = this.closest('.dish');
+          const qtyDisplay = dish.querySelector('.qty-display');
+          let quantity = parseInt(qtyDisplay.textContent);
+          if (quantity > 0) {
+            quantity--;
+            qtyDisplay.textContent = quantity;
+          }
+        });
+      });
+
+      // Add to cart buttons
+      document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
+          const dish = this.closest('.dish');
+          const id = dish.getAttribute('data-id');
+          const name = dish.getAttribute('data-name');
+          const price = parseFloat(dish.getAttribute('data-price'));
+          const img = dish.getAttribute('data-img');
+          const qtyDisplay = dish.querySelector('.qty-display');
+          const quantity = parseInt(qtyDisplay.textContent);
+
+          if (quantity > 0) {
+            addToCart(id, name, price, quantity, img);
+            qtyDisplay.textContent = '0';
+            showToast(`Added ${quantity} ${name} to cart`);
+          }
+        });
+      });
+    }
+
+    // Add item to cart
+    function addToCart(id, name, price, quantity, img) {
+      // Check if item already in cart
+      const existingItemIndex = cart.findIndex(item => item.id === id);
+      
+      if (existingItemIndex !== -1) {
+        // Update quantity if item exists
+        cart[existingItemIndex].quantity += quantity;
+      } else {
+        // Add new item to cart
+        cart.push({
+          id,
+          name,
+          price,
+          quantity,
+          img
+        });
+      }
+      
+      updateCartDisplay();
+    }
+
+    // Update cart display
+    function updateCartDisplay() {
+      // Update cart count
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      
+      // Update cart items
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty</p>
+          </div>
+        `;
+      } else {
+        cartItems.innerHTML = '';
+        cart.forEach(item => {
+          const cartItem = document.createElement('div');
+          cartItem.className = 'cart-item';
+          cartItem.innerHTML = `
+            <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+            <div class="cart-item-details">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">₹${item.price} x ${item.quantity}</div>
+              <div class="cart-item-controls">
+                <button class="qty-btn minus" data-id="${item.id}">-</button>
+                <span class="qty-display">${item.quantity}</span>
+                <button class="qty-btn plus" data-id="${item.id}">+</button>
+                <span class="cart-item-total">₹${item.price * item.quantity}</span>
+                <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+          cartItems.appendChild(cartItem);
+        });
+        
+        // Add event listeners to cart item controls
+        document.querySelectorAll('.cart-item .qty-btn.plus').forEach(button => {
+          button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const item = cart.find(item => item.id === id);
+            item.quantity++;
+            updateCartDisplay();
+          });
+        });
+        
+        document.querySelectorAll('.cart-item .qty-btn.minus').forEach(button => {
+          button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            const item = cart.find(item => item.id === id);
+            if (item.quantity > 1) {
+              item.quantity--;
+            } else {
+              // Remove item if quantity becomes 0
+              cart = cart.filter(item => item.id !== id);
+            }
+            updateCartDisplay();
+          });
+        });
+        
+        document.querySelectorAll('.remove-item').forEach(button => {
+          button.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+            showToast('Item removed from cart');
+          });
+        });
+      }
+      
+      // Update cart totals
+      const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+      
+      cartSubtotal.textContent = `₹${subtotal.toFixed(2)}`;
+      cartTax.textContent = `₹${tax.toFixed(2)}`;
+      cartTotal.textContent = `₹${total.toFixed(2)}`;
+    }
+
+    // Checkout and show payment options
+    checkoutBtn.addEventListener('click', function() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty');
+        return;
+      }
+      
+      // Show payment modal
+      paymentModal.classList.add('open');
+      cartSidebar.classList.remove('open');
+    });
+
+    // Close payment modal
+    function closePayment() {
+      paymentModal.classList.remove('open');
+    }
+
+    // Open Google Pay
+    function openGPay() {
+      // In a real implementation, this would open the Google Pay app
+      // For demo purposes, we'll simulate a successful payment
+      showToast('Opening Google Pay...');
+      
+      // Simulate payment processing
+      setTimeout(() => {
+        processPayment();
+      }, 2000);
+    }
+
+    // Process UPI payment
+    function processUPI() {
+      const upiId = document.getElementById('upiId').value;
+      
+      if (!upiId) {
+        showToast('Please enter your UPI ID');
+        return;
+      }
+      
+      showToast('Processing UPI payment...');
+      
+      // Simulate payment processing
+      setTimeout(() => {
+        processPayment();
+      }, 2000);
+    }
+
+    // Process card payment
+    function processCard() {
+      const cardNumber = document.getElementById('cardNumber').value;
+      const cardExpiry = document.getElementById('cardExpiry').value;
+      const cardCvv = document.getElementById('cardCvv').value;
+      const cardName = document.getElementById('cardName').value;
+      
+      if (!cardNumber || !cardExpiry || !cardCvv || !cardName) {
+        showToast('Please fill all card details');
+        return;
+      }
+      
+      showToast('Processing card payment...');
+      
+      // Simulate payment processing
+      setTimeout(() => {
+        processPayment();
+      }, 2000);
+    }
+
+    // Process payment and generate bill
+ function processPayment() {
+  billItems.innerHTML = '';
+  const subtotal = cart.reduce((t, i) => t + i.price * i.quantity, 0);
+  const tax = subtotal * 0.05;
+  const total = subtotal + tax;
+
+  cart.forEach(i => {
+    const billItem = document.createElement('div');
+    billItem.className = 'bill-item';
+    billItem.innerHTML = `<div>${i.quantity} x ${i.name}</div><div>₹${(i.price * i.quantity).toFixed(2)}</div>`;
+    billItems.appendChild(billItem);
+  });
+
+  billSubtotal.textContent = `₹${subtotal.toFixed(2)}`;
+  billTax.textContent = `₹${tax.toFixed(2)}`;
+  billTotal.textContent = `₹${total.toFixed(2)}`;
+
+  // 👉 Send Order to Flask/MySQL
+  const orderData = {
+    customer_name: "Guest",
+    phone: "N/A",
+    items: cart.map(i => `${i.quantity}x ${i.name}`).join(", "),
+    total_price: total
+  };
+
+  // 🧾 Step 2
+  console.log("🧾 Sending Order Data:", orderData);
+
+  fetch('/order', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(orderData)
+  })
+  .then(res => res.json())
+  .then(data => showToast(data.message || 'Order saved!'))
+  .catch(err => {
+    console.error(err);
+    showToast('Error saving order');
+  });
+
+  billModal.classList.add('open');
+  paymentModal.classList.remove('open');
+  cart = [];
+  updateCartDisplay();
+  showToast('Payment successful! Thank you for your order.');
+}
+
+
+    // Close bill modal
+    function closeBill() {
+      billModal.classList.remove('open');
+    }
+
+    // Toast notification
+    function showToast(message) {
+      // Create toast element if it doesn't exist
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      
+      toast.textContent = message;
+      toast.classList.add('visible');
+      
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3000);
+    }
+
+    // The rest of the existing functionality (menu filtering, search, etc.)
+    // ... (all the existing JavaScript code would follow here)
+
+    // Data Structures and Algorithms Implementation
+
+    // 1. QUEUE DATA STRUCTURE for reservations
+    class ReservationQueue {
+      constructor() {
+        this.queue = [];
+      }
+      
+      // Enqueue - Add reservation to the end of the queue
+      enqueue(reservation) {
+        this.queue.push(reservation);
+      }
+      
+      // Dequeue - Remove and return the first reservation in the queue
+      dequeue() {
+        if (this.isEmpty()) {
+          return null;
+        }
+        return this.queue.shift();
+      }
+      
+      // Check if queue is empty
+      isEmpty() {
+        return this.queue.length === 0;
+      }
+      
+      // Get the size of the queue
+      size() {
+        return this.queue.length;
+      }
+      
+      // Get all reservations in the queue
+      getAll() {
+        return this.queue;
+      }
+    }
+
+    // 2. PRIORITY QUEUE for VIP reservations
+    class PriorityQueue {
+      constructor() {
+        this.highPriority = [];
+        this.mediumPriority = [];
+        this.lowPriority = [];
+      }
+      
+      // Add reservation based on priority
+      enqueue(reservation, priority = 'low') {
+        switch(priority) {
+          case 'high':
+            this.highPriority.push(reservation);
+            break;
+          case 'medium':
+            this.mediumPriority.push(reservation);
+            break;
+          default:
+            this.lowPriority.push(reservation);
+        }
+      }
+      
+      // Get the next reservation (high priority first)
+      dequeue() {
+        if (this.highPriority.length > 0) {
+          return this.highPriority.shift();
+        } else if (this.mediumPriority.length > 0) {
+          return this.mediumPriority.shift();
+        } else if (this.lowPriority.length > 0) {
+          return this.lowPriority.shift();
+        }
+        return null;
+      }
+      
+      // Check if queue is empty
+      isEmpty() {
+        return this.highPriority.length === 0 && 
+               this.mediumPriority.length === 0 && 
+               this.lowPriority.length === 0;
+      }
+      
+      // Get all reservations sorted by priority
+      getAll() {
+        return [...this.highPriority, ...this.mediumPriority, ...this.lowPriority];
+      }
+    }
+
+    // Initialize queues
+    const reservationQueue = new ReservationQueue();
+    const priorityQueue = new PriorityQueue();
+
+    // 3. BINARY SEARCH ALGORITHM for menu items
+    function binarySearchMenuItems(items, searchTerm) {
+      searchTerm = searchTerm.toLowerCase();
+      const results = [];
+      
+      // Linear search for demonstration (binary search requires sorted array)
+      // In a real implementation, we would pre-sort the menu items
+      for (const item of items) {
+        if (item.name.toLowerCase().includes(searchTerm) || 
+            item.desc.toLowerCase().includes(searchTerm)) {
+          results.push(item);
+        }
+      }
+      
+      return results;
+    }
+
+    // 4. QUICK SORT ALGORITHM for menu items
+    function quickSortMenuItems(items, key = 'name', order = 'asc') {
+      if (items.length <= 1) {
+        return items;
+      }
+      
+      const pivot = items[Math.floor(items.length / 2)];
+      const left = [];
+      const right = [];
+      
+      for (let i = 0; i < items.length; i++) {
+        if (i === Math.floor(items.length / 2)) continue;
+        
+        let comparison;
+        if (key === 'price') {
+          comparison = parseFloat(items[i][key]) - parseFloat(pivot[key]);
+        } else {
+          comparison = items[i][key].localeCompare(pivot[key]);
+        }
+        
+        if (comparison < 0) {
+          left.push(items[i]);
+        } else {
+          right.push(items[i]);
+        }
+      }
+      
+      const sorted = [...quickSortMenuItems(left, key, order), pivot, ...quickSortMenuItems(right, key, order)];
+      return order === 'desc' ? sorted.reverse() : sorted;
+    }
+
+    // 5. GRAPH DATA STRUCTURE for location mapping
+    class RestaurantGraph {
+      constructor() {
+        this.locations = new Map();
+      }
+      
+      addLocation(name, info) {
+        this.locations.set(name, {
+          info,
+          connections: new Map()
+        });
+      }
+      
+      addConnection(location1, location2, distance) {
+        if (this.locations.has(location1) && this.locations.has(location2)) {
+          this.locations.get(location1).connections.set(location2, distance);
+          this.locations.get(location2).connections.set(location1, distance);
+        }
+      }
+      
+      // Dijkstra's algorithm to find shortest path between locations
+      findShortestPath(start, end) {
+        const distances = {};
+        const previous = {};
+        const nodes = new PriorityQueue();
+        
+        // Initialize distances
+        for (const location of this.locations.keys()) {
+          if (location === start) {
+            distances[location] = 0;
+            nodes.enqueue(location, 0);
+          } else {
+            distances[location] = Infinity;
+            nodes.enqueue(location, Infinity);
+          }
+          previous[location] = null;
+        }
+        
+        // Process nodes
+        while (!nodes.isEmpty()) {
+          const smallest = nodes.dequeue();
+          
+          if (smallest === end) {
+            // Build path
+            const path = [];
+            let current = end;
+            
+            while (current) {
+              path.unshift(current);
+              current = previous[current];
+            }
+            
+            return {
+              path,
+              distance: distances[end]
+            };
+          }
+          
+          if (smallest && distances[smallest] !== Infinity) {
+            const neighbors = this.locations.get(smallest).connections;
+            
+            for (const [neighbor, distance] of neighbors) {
+              const candidate = distances[smallest] + distance;
+              
+              if (candidate < distances[neighbor]) {
+                distances[neighbor] = candidate;
+                previous[neighbor] = smallest;
+                nodes.enqueue(neighbor, candidate);
+              }
+            }
+          }
+        }
+        
+        return null; // No path found
+      }
+    }
+
+    // Initialize restaurant location graph
+    const restaurantGraph = new RestaurantGraph();
+    
+    // Add locations
+    restaurantGraph.addLocation('vadodara', { 
+      address: 'Vibez of Italy, Tandalja, Vadodara, Gujarat — 390012',
+      phone: '+91 86353439403'
+    });
+    
+    restaurantGraph.addLocation('milan', {
+      address: 'Via della Moscova, 28, 20121 Milano MI, Italy',
+      phone: '+39 02 1234 5678'
+    });
+    
+    restaurantGraph.addLocation('dubai', {
+      address: 'The Dubai Mall, Financial Center Rd, Dubai',
+      phone: '+971 4 123 4567'
+    });
+    
+    restaurantGraph.addLocation('london', {
+      address: '45 Dean St, London W1D 4QB, United Kingdom',
+      phone: '+44 20 1234 5678'
+    });
+    
+    restaurantGraph.addLocation('nyc', {
+      address: '235 Mulberry St, New York, NY 10012, USA',
+      phone: '+1 212-123-4567'
+    });
+    
+    // Add connections (distances in arbitrary units for demonstration)
+    restaurantGraph.addConnection('vadodara', 'milan', 10);
+    restaurantGraph.addConnection('vadodara', 'dubai', 5);
+    restaurantGraph.addConnection('milan', 'london', 8);
+    restaurantGraph.addConnection('milan', 'nyc', 15);
+    restaurantGraph.addConnection('dubai', 'london', 12);
+    restaurantGraph.addConnection('london', 'nyc', 7);
+
+    // Toggle mobile menu
+    function toggleMenu(){
+      const el = document.getElementById('menuLinks');
+      el.classList.toggle('open');
+    }
+
+    // Language selector functionality
+    const languageBtn = document.getElementById('languageBtn');
+    const languageDropdown = document.getElementById('languageDropdown');
+    
+    languageBtn.addEventListener('click', () => {
+      languageDropdown.classList.toggle('show');
+    });
+    
+    // Close language dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+        languageDropdown.classList.remove('show');
+      }
+    });
+    
+    // Language selection
+    const languageOptions = document.querySelectorAll('.language-option');
+    languageOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const lang = option.getAttribute('data-lang');
+        languageBtn.innerHTML = `<i class="fas fa-globe"></i> ${lang.toUpperCase()}`;
+        languageDropdown.classList.remove('show');
+        showToast(`Language changed to ${option.textContent}`);
+      });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      
+      // Back to top button
+      const backToTop = document.getElementById('backToTop');
+      if (window.scrollY > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    // Back to top functionality
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Menu filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuItems = document.querySelectorAll('.menu-col');
+    
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => btn.classList.remove('primary'));
+        filterButtons.forEach(btn => btn.classList.add('secondary'));
+        
+        // Add active class to clicked button
+        button.classList.remove('secondary');
+        button.classList.add('primary');
+        
+        const filter = button.getAttribute('data-filter');
+        
+        menuItems.forEach(item => {
+          if (filter === 'all' || item.getAttribute('data-category') === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Menu search functionality
+    function searchMenu() {
+      const searchTerm = document.getElementById('searchInput').value.trim();
+      
+      if (searchTerm === '') {
+        // Show all menu items if search is empty
+        menuItems.forEach(item => {
+          item.style.display = 'block';
+        });
+        return;
+      }
+      
+      // Extract menu items for searching
+      const menuData = [];
+      document.querySelectorAll('.dish').forEach(dish => {
+        const name = dish.querySelector('.name').textContent;
+        const desc = dish.querySelector('.desc').textContent;
+        const price = dish.querySelector('.price').textContent;
+        const category = dish.closest('.menu-col').getAttribute('data-category');
+        
+        menuData.push({
+          name,
+          desc,
+          price,
+          category,
+          element: dish.closest('.menu-col')
+        });
+      });
+      
+      // Perform search
+      const results = binarySearchMenuItems(menuData, searchTerm);
+      
+      // Hide all menu items first
+      menuItems.forEach(item => {
+        item.style.display = 'none';
+      });
+      
+      // Show only matching items
+      results.forEach(result => {
+        result.element.style.display = 'block';
+      });
+      
+      showToast(`Found ${results.length} matching items`);
+    }
+    
+    // Menu sorting functionality
+    function sortMenu(key) {
+      // Extract menu items for sorting
+      const menuData = [];
+      const menuGrid = document.getElementById('menuGrid');
+      const menuCols = menuGrid.querySelectorAll('.menu-col');
+      
+      menuCols.forEach(col => {
+        const category = col.getAttribute('data-category');
+        const dishes = [];
+        
+        col.querySelectorAll('.dish').forEach(dish => {
+          const name = dish.querySelector('.name').textContent;
+          const priceText = dish.querySelector('.price').textContent;
+          const price = parseFloat(priceText.replace('₹', '').replace(',', ''));
+          
+          dishes.push({
+            name,
+            price,
+            element: dish
+          });
+        });
+        
+        menuData.push({
+          category,
+          dishes,
+          element: col
+        });
+      });
+      
+      // Sort dishes within each category
+      menuData.forEach(category => {
+        const sortedDishes = quickSortMenuItems(category.dishes, key);
+        
+        // Remove existing dishes
+        const menuBody = category.element.querySelector('.menu-body');
+        const menuHeading = category.element.querySelector('.menu-heading');
+        menuBody.innerHTML = '';
+        menuBody.appendChild(menuHeading);
+        
+        // Add sorted dishes
+        sortedDishes.forEach(dish => {
+          menuBody.appendChild(dish.element);
+        });
+      });
+      
+      showToast(`Menu sorted by ${key}`);
+    }
+    
+    // Testimonial slider
+    const testimonialSlides = document.getElementById('testimonialSlides');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    let currentSlide = 0;
+    
+    function showSlide(index) {
+      testimonialSlides.scrollLeft = testimonialSlides.offsetWidth * index;
+      
+      // Update dots
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+      
+      currentSlide = index;
+    }
+    
+    // Add click events to dots
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index'));
+        showSlide(index);
+      });
+    });
+    
+    // Auto slide testimonials
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % dots.length;
+      showSlide(currentSlide);
+    }, 5000);
+    
+    // Gallery modal
+    function openModal(img) {
+      const modal = document.getElementById('galleryModal');
+      const modalImg = document.getElementById('modalImage');
+      modal.style.display = "block";
+      modalImg.src = img.src;
+    }
+    
+    function closeModal() {
+      document.getElementById('galleryModal').style.display = "none";
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('galleryModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+    
+    // Location tabs functionality
+    const locationTabs = document.querySelectorAll('.location-tab');
+    const locationContents = document.querySelectorAll('.location-content');
+    
+    locationTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const location = tab.getAttribute('data-location');
+        
+        // Remove active class from all tabs and contents
+        locationTabs.forEach(t => t.classList.remove('active'));
+        locationContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        document.getElementById(`${location}-content`).classList.add('active');
+      });
+    });
+    
+document.getElementById('reservationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const formData = {
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    email: document.getElementById('email').value,
+    date: document.getElementById('date').value,
+    time: document.getElementById('time').value,
+    guests: document.getElementById('guests').value,
+    location: document.getElementById('location').value,
+    priority: document.getElementById('priority').value,
+    notes: document.getElementById('notes').value
+  };
+
+  try {
+    const response = await fetch('/reserve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+    console.log('Reservation saved:', result);
+
+    showToast('Grazie! Your table has been booked successfully.');
+    this.reset();
+  } catch (error) {
+    console.error('Error saving reservation:', error);
+    showToast('Error: Could not save reservation.');
+  }
+});
+
+    
+ // Updated Admin Panel functionality — shows real MySQL data
+document.getElementById('adminPanel').addEventListener('click', async function() {
+  const modal = document.getElementById('adminModal');
+  modal.style.display = 'flex';
+  
+  const container = document.getElementById('reservationQueue');
+  container.innerHTML = '<p>Loading data...</p>';
+
+  try {
+    // Fetch both reservations and orders from Flask
+    const [resResponse, orderResponse] = await Promise.all([
+      fetch('/reservations'),
+      fetch('/orders')
+    ]);
+
+    const reservations = await resResponse.json();
+    const orders = await orderResponse.json();
+
+    // Build admin content
+    let html = `<h3>Reservations (${reservations.length})</h3>`;
+    if (reservations.length === 0) {
+      html += '<p>No reservations found.</p>';
+    } else {
+      html += '<ul>';
+      reservations.forEach(r => {
+        html += `<li><strong>${r.name}</strong> (${r.phone}) — ${r.date} at ${r.time}, ${r.guests} guests</li>`;
+      });
+      html += '</ul>';
+    }
+
+    html += `<h3>Orders (${orders.length})</h3>`;
+    if (orders.length === 0) {
+      html += '<p>No orders found.</p>';
+    } else {
+      html += '<ul>';
+      orders.forEach(o => {
+        html += `<li><strong>${o.customer_name}</strong> — ${o.items} — ₹${parseFloat(o.total_price).toFixed(2)} (${o.status})</li>`;
+      });
+      html += '</ul>';
+    }
+
+    container.innerHTML = html;
+
+  } catch (err) {
+    console.error(err);
+    container.innerHTML = '<p>Error loading admin data. Check console for details.</p>';
+  }
+});
+
+function closeAdminModal() {
+  document.getElementById('adminModal').style.display = 'none';
+}
+
+    
+// ✅ FIFO - Remove topmost reservation (visual only, not DB)
+function processNextReservation() {
+  const queueContainer = document.getElementById('reservationQueue');
+
+  // Find the first <li> in the reservations list
+  const firstReservation = queueContainer.querySelector('ul li');
+
+  if (firstReservation) {
+    const name = firstReservation.querySelector('strong')?.innerText || 'Reservation';
+    firstReservation.remove();
+
+    showToast(` Processed reservation for ${name}`);
+    console.log(`Removed (FIFO): ${name}`);
+  } else {
+    showToast(' No reservations left to process');
+    console.log('No reservations left to process');
+  }
+}
+
+
+    
+    // Initialize date input with min value as today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+  </script>
+</body>
+</html>
